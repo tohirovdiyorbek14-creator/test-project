@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoNeon — Интернет автосалон</title>
+  <meta name="description" content="AutoNeon — современный интернет-автосалон. Узбекские автомобили и иномарки. Выберите авто, настройте дизайн и оформите заказ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#" id="brandHome" aria-label="AutoNeon на главную">
+        <span class="brand__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M4 13h16v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16h-9v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13Z" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="8" cy="13.8" r="1" fill="currentColor"/>
+            <circle cx="16" cy="13.8" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__name">Auto<span class="brand__accent">Neon</span></span>
+      </a>
+
+      <div class="searchbar">
+        <span class="searchbar__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input id="globalSearch" class="searchbar__input" type="search" placeholder="Поиск: модель, бренд, год..." autocomplete="off" />
+        <kbd class="searchbar__kbd" id="searchKbd">Ctrl K</kbd>
+      </div>
+
+      <div class="header__actions">
+        <button class="header-pill" id="ordersBtn" type="button" title="Мои заказы">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7V6a4 4 0 0 1 8 0v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M4 7h12l-1 13H5L4 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span class="header-pill__label">Заказы</span>
+          <span class="header-pill__count" id="ordersCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero__bg-grid" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">
+          <span class="eyebrow__dot"></span>
+          Маркетплейс автомобилей №1
+        </p>
+        <h1 class="hero__title">
+          Найди свой <span class="text-neon">идеальный</span><br/>автомобиль
+        </h1>
+        <p class="hero__lead">
+          2000 автомобилей в одном месте — от надежных узбекских моделей до премиальных иномарок.
+          Выберите, настройте дизайн и закажите онлайн.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" id="heroBrowseBtn" href="#catalog"><span>Смотреть каталог</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <div class="hero__stat-row">
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="statTotal">2000</span>
+              <span class="mini-stat__label">авто в каталоге</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value">2</span>
+              <span class="mini-stat__label">раздела</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value">24/7</span>
+              <span class="mini-stat__label">онлайн заказ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hero-card__glow hero-card__glow--green"></div>
+          <div class="hero-card__glow hero-card__glow--purple"></div>
+          <div class="hero-card__top">
+            <span class="hero-card__tag">Хит продаж</span>
+            <span class="hero-card__price">от 89 000 000 сум</span>
+          </div>
+          <img class="hero-car-photo" src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=75" alt="Премиальный автомобиль" loading="eager" />
+          <div class="hero-card__bottom">
+            <div class="hero-card__feature">
+              <span class="dot dot--green"></span>
+              <span>Настройка дизайна</span>
+            </div>
+            <div class="hero-card__feature">
+              <span class="dot dot--purple"></span>
+              <span>Онлайн-заказ</span>
+            </div>
+          </div>        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CATALOG ==================== -->
+  <main class="catalog" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Каталог</p>
+          <h2 class="section-title">Выберите автомобиль</h2>
+          <p class="section-subtitle">Два раздела: узбекские автомобили и иномарки. Используйте поиск и фильтры, чтобы быстро найти нужную модель.</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Разделы каталога">
+        <button class="tab tab--active" role="tab" aria-selected="true" data-category="uzbek" id="tabUzbek">
+          <span class="tab__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="tab__text">
+            <span class="tab__title">Узбекские автомобили</span>
+            <span class="tab__count" id="countUzbek">0</span>
+          </span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-category="foreign" id="tabForeign">
+          <span class="tab__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8Z" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+          <span class="tab__text">
+            <span class="tab__title">Иномарки</span>
+            <span class="tab__count" id="countForeign">0</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Toolbar / Filters -->
+      <div class="toolbar">
+        <div class="toolbar__left">
+          <div class="filter">
+            <label class="filter__label" for="brandFilter">Бренд</label>
+            <select class="filter__select" id="brandFilter">
+              <option value="all">Все бренды</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label class="filter__label" for="sortFilter">Сортировка</label>
+            <select class="filter__select" id="sortFilter">
+              <option value="popular">Популярные</option>
+              <option value="price-asc">Цена: по возрастанию</option>
+              <option value="price-desc">Цена: по убыванию</option>
+              <option value="year-desc">Сначала новее</option>
+              <option value="name-asc">По названию</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label class="filter__label" for="priceFilter">Цена</label>
+            <select class="filter__select" id="priceFilter">
+              <option value="all">Любая</option>
+              <option value="0-150">До 150 млн сум</option>
+              <option value="150-300">150 – 300 млн</option>
+              <option value="300-600">300 – 600 млн</option>
+              <option value="600-99999">От 600 млн</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar__right">
+          <div class="results-info">
+            <span class="results-info__dot"></span>
+            <span id="resultsInfo">Показано 0 из 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active filter chips -->
+      <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+
+      <!-- Grid -->
+      <div class="grid" id="carsGrid">
+        <!-- cards rendered by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state__icon">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8 11h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="empty-state__title">Ничего не найдено</h3>
+        <p class="empty-state__text">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+        <button class="btn btn--ghost" id="emptyResetBtn" type="button">Сбросить фильтры</button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination">
+        <button class="page-btn page-btn--nav" id="prevPageBtn" type="button" aria-label="Предыдущая страница">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Назад</span>
+        </button>
+        <div class="pagination__pages" id="pageNumbers"></div>
+        <button class="page-btn page-btn--nav" id="nextPageBtn" type="button" aria-label="Следующая страница">
+          <span>Вперёд</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="steps">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Как это работает</p>
+        <h2 class="section-title">От выбора до заказа — 3 шага</h2>
+      </div>
+      <div class="steps__grid">
+        <div class="step-card">
+          <div class="step-card__num">01</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="step-card__title">Выберите автомобиль</h3>
+          <p class="step-card__text">Найдите подходящую модель среди 2000 вариантов в разделах «Узбекские» и «Иномарки».</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num">02</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+          <h3 class="step-card__title">Настройте дизайн</h3>
+          <p class="step-card__text">Выберите цвет, двигатель, комплектацию и запчасти. Цена обновляется в реальном времени.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num">03</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="step-card__title">Оформите заказ</h3>
+          <p class="step-card__text">Подтвердите конфигурацию, оставьте контакты — и менеджер свяжется с вами для финального оформления.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand brand--footer">
+          <span class="brand__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M4 13h16v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16h-9v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13Z" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+          </span>
+          <span class="brand__name">Auto<span class="brand__accent">Neon</span></span>
+        </div>
+        <p class="footer__tagline">Современный интернет-автосалон. Выбирай. Настраивай. Заказывай.</p>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__heading">Каталог</h4>
+          <button class="footer__link" data-footer-tab="uzbek" type="button">Узбекские автомобили</button>
+          <button class="footer__link" data-footer-tab="foreign" type="button">Иномарки</button>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__heading">Контакты</h4>
+          <p class="footer__text">+998 71 200 00 00</p>
+          <p class="footer__text">info@autoneon.uz</p>
+          <p class="footer__text">Ташкент, Узбекистан</p>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__heading">Режим работы</h4>
+          <p class="footer__text">Ежедневно: 09:00 — 21:00</p>
+          <p class="footer__text footer__text--muted">Онлайн-заказ: круглосуточно</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 AutoNeon. Все права защищены.</p>
+      <p class="footer__note">Демо-проект. Цены и наличие носят ознакомительный характер.</p>
+    </div>
+  </footer>
+  <!-- ==================== CONFIGURATOR MODAL ==================== -->
+  <div class="modal" id="configModal" aria-hidden="true">
+    <div class="modal__backdrop" id="configBackdrop"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Настройка автомобиля</p>
+          <h2 class="modal__title" id="configTitle">Конфигуратор</h2>
+          <p class="modal__subtitle" id="configSubtitle"></p>
+        </div>
+        <button class="icon-close" id="configClose" type="button" aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="config">
+        <!-- Left: preview -->
+        <div class="config__preview">
+          <div class="preview-card">
+            <div class="preview-card__badge" id="previewCategoryBadge">Узбекские авто</div>
+            <div class="preview-card__visual preview-card__visual--photo">
+              <div class="preview-glow" id="previewGlow"></div>
+              <img id="previewPhoto" class="preview-photo" src="" alt="Выбранный автомобиль" loading="lazy" />
+              <div class="preview-photo__overlay" aria-hidden="true"></div>
+              <div class="preview-photo__note">
+                <span class="dot dot--green"></span>
+                <span>Реальное фото модели (пример)</span>
+              </div>
+            </div>
+
+            <div class="preview-card__nameplate">
+              <div>
+                <p class="preview-card__label">Вы выбрали</p>
+                <h3 class="preview-card__name" id="previewName">—</h3>
+              </div>
+              <div class="preview-card__base">
+                <span class="preview-card__label">Базовая цена</span>
+                <span class="preview-card__base-price" id="previewBasePrice">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-summary">
+            <h4 class="config-summary__title">Ваша конфигурация</h4>
+            <ul class="config-summary__list" id="configSummaryList">
+              <!-- filled by JS -->
+            </ul>
+            <div class="config-summary__total">
+              <span>Итого</span>
+              <span class="config-summary__total-price" id="configTotalPrice">0 сум</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: options -->
+        <div class="config__options">
+          <div class="option-block">
+            <div class="option-block__head">
+              <span class="option-block__step">1</span>
+              <div>
+                <h3 class="option-block__title">Цвет кузова</h3>
+                <p class="option-block__hint">Выберите цвет — превью обновится</p>
+              </div>
+            </div>
+            <div class="color-options" id="colorOptions"></div>
+          </div>
+
+          <div class="option-block">
+            <div class="option-block__head">
+              <span class="option-block__step">2</span>
+              <div>
+                <h3 class="option-block__title">Двигатель</h3>
+                <p class="option-block__hint">Мощность и тип силовой установки</p>
+              </div>
+            </div>
+            <div class="choice-options" id="engineOptions"></div>
+          </div>
+
+          <div class="option-block">
+            <div class="option-block__head">
+              <span class="option-block__step">3</span>
+              <div>
+                <h3 class="option-block__title">Комплектация / Запчасти</h3>
+                <p class="option-block__hint">Добавьте опции и аксессуары</p>
+              </div>
+            </div>
+            <div class="check-options" id="extraOptions"></div>
+          </div>
+
+          <div class="config__actions">
+            <button class="btn btn--ghost" id="configBackBtn" type="button">Назад к каталогу</button>
+            <button class="btn btn--primary" id="configConfirmBtn" type="button">
+              <span>Подтвердить дизайн</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal__backdrop" id="orderBackdrop"></div>
+    <div class="modal__panel modal__panel--narrow" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Оформление заказа</p>
+          <h2 class="modal__title" id="orderTitle">Подтвердите заказ</h2>
+          <p class="modal__subtitle">Проверьте конфигурацию и оставьте контактные данные.</p>
+        </div>
+        <button class="icon-close" id="orderClose" type="button" aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="order-layout">
+        <div class="order-summary-card">
+          <div class="order-summary-card__top">
+            <div class="order-car-badge" id="orderCarBadge">—</div>
+            <h3 class="order-car-name" id="orderCarName">—</h3>
+            <p class="order-car-meta" id="orderCarMeta">—</p>
+          </div>
+          <div class="order-config-list" id="orderConfigList"></div>
+          <div class="order-total">
+            <span>Итоговая стоимость</span>
+            <span class="order-total__price" id="orderTotalPrice">—</span>
+          </div>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <label class="field">
+            <span class="field__label">Ваше имя *</span>
+            <input class="field__input" id="orderName" type="text" placeholder="Введите имя" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон *</span>
+            <input class="field__input" id="orderPhone" type="tel" placeholder="+998 __ ___ __ __" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Город</span>
+            <input class="field__input" id="orderCity" type="text" placeholder="Например: Ташкент" />
+          </label>
+          <label class="field">
+            <span class="field__label">Комментарий к заказу</span>
+            <textarea class="field__input field__input--area" id="orderComment" rows="3" placeholder="Удобное время звонка, пожелания..."></textarea>
+          </label>
+          <p class="form-error" id="orderError" aria-live="polite"></p>
+          <div class="order-form__actions">
+            <button class="btn btn--ghost" id="orderBackBtn" type="button">Изменить дизайн</button>
+            <button class="btn btn--primary" type="submit">
+              <span>Заказать машину</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="form-note">Нажимая «Заказать машину», вы подтверждаете, что ознакомились с конфигурацией. Это демо-оформление без реальной оплаты.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUCCESS MODAL ==================== -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal__backdrop" id="successBackdrop"></div>
+    <div class="modal__panel modal__panel--success" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="success">
+        <div class="success__icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4 10-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span>Заказ принят</p>
+        <h2 class="success__title" id="successTitle">Машина заказана!</h2>
+        <p class="success__text">Спасибо! Ваша заявка сохранена. Наш менеджер свяжется с вами для подтверждения деталей.</p>
+        <div class="success__card" id="successCard"></div>
+        <div class="success__actions">
+          <button class="btn btn--ghost" id="successOrdersBtn" type="button">Мои заказы</button>
+          <button class="btn btn--primary" id="successHomeBtn" type="button">Вернуться в каталог</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDERS MODAL ==================== -->
+  <div class="modal" id="ordersModal" aria-hidden="true">
+    <div class="modal__backdrop" id="ordersBackdrop"></div>
+    <div class="modal__panel modal__panel--narrow" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Ваши заявки</p>
+          <h2 class="modal__title" id="ordersTitle">Мои заказы</h2>
+          <p class="modal__subtitle">Список оформленных заявок на этом устройстве.</p>
+        </div>
+        <button class="icon-close" id="ordersClose" type="button" aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="orders-list" id="ordersList"></div>
+      <div class="orders-footer">
+        <button class="btn btn--ghost btn--danger" id="clearOrdersBtn" type="button">Очистить историю</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
+
+
